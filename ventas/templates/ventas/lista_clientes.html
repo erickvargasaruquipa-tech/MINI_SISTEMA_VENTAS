@@ -1,0 +1,18 @@
+{% extends 'ventas/base.html' %}
+{% block content %}
+<h2>Clientes</h2>
+<a class="btn btn-success mb-3" href="{{ url_for('ventas.nuevo_cliente') }}">Nuevo Cliente</a>
+<table class="table">
+  <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Telefono</th></tr></thead>
+  <tbody>
+    {% for c in clientes %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.email }}</td>
+        <td>{{ c.telefono }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

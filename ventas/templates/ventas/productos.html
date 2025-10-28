@@ -1,0 +1,22 @@
+{% extends 'ventas/base.html' %}
+{% block content %}
+<h2>Productos</h2>
+<a href="/ventas/productos/nuevo" class="btn btn-success mb-3">Agregar Producto</a>
+<div class="row">
+  {% for p in productos %}
+  <div class="col-md-3 mb-4">
+    <div class="card h-100">
+      <img src="{{ url_for('static', filename='img/uploads/' ~ (p.imagen or 'no-image.png')) }}" class="card-img-top" style="height:200px;object-fit:cover;">
+      <div class="card-body">
+        <h5 class="card-title">{{ p.nombre }}</h5>
+        <p class="card-text">Precio: {{ p.precio }} Bs<br>Stock: {{ p.stock }}<br>Categoría: {{ p.categoria }}</p>
+      </div>
+      <div class="card-footer text-center">
+        <a href="/ventas/productos/editar/{{ p.id }}" class="btn btn-primary btn-sm">Editar</a>
+        <a href="/ventas/productos/eliminar/{{ p.id }}" class="btn btn-danger btn-sm">Eliminar</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

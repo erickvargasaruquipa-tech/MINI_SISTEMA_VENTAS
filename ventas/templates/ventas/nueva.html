@@ -1,0 +1,29 @@
+{% extends 'ventas/base.html' %}
+{% block content %}
+<h2>Nueva Venta</h2>
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Cliente</label>
+    <select name="cliente" class="form-select">
+      <option value="">-- Seleccionar --</option>
+      {% for c in clientes %}
+        <option value="{{ c.id }}">{{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+    <a class="btn btn-link" href="{{ url_for('ventas.nuevo_cliente') }}">Crear cliente</a>
+  </div>
+
+  <h5>Productos</h5>
+  <div class="mb-3">
+    {% for p in productos %}
+      <div class="form-check mb-1">
+        <input class="form-check-input" type="checkbox" name="producto" value="{{ p.id }}" id="prod{{ p.id }}">
+        <label class="form-check-label" for="prod{{ p.id }}">{{ p.nombre }} - {{ '%.2f'|format(p.precio) }} Bs (stock: {{ p.stock }})</label>
+        <input type="number" name="cantidad" min="1" value="1" class="form-control w-25 mt-1">
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="btn btn-primary" type="submit">Registrar Venta</button>
+</form>
+{% endblock %}
